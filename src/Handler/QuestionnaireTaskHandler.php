@@ -7,7 +7,9 @@ use Gems\Api\Handlers\ModelRestHandler;
 use Gems\Api\Model\ModelApiHelper;
 use Gems\Audit\AuditLog;
 use Gems\Db\ResultFetcher;
+use Gems\Legacy\CurrentUserRepository;
 use Gems\Repository\TokenRepository;
+use Gems\User\User;
 use Laminas\Db\Adapter\Adapter;
 use Mezzio\Helper\UrlHelper;
 use Psr\Http\Message\ResponseInterface;
@@ -21,6 +23,8 @@ class QuestionnaireTaskHandler extends ModelRestHandler
 {
     protected string|null $currentBaseUrl = null;
 
+    protected readonly null|User $currentUser;
+
     public function __construct(
         EventDispatcherInterface $eventDispatcher,
         AuditLog $auditLog,
@@ -28,17 +32,20 @@ class QuestionnaireTaskHandler extends ModelRestHandler
         UrlHelper $urlHelper,
         ModelApiHelper $modelApiHelper,
         Adapter $db,
+        CurrentUserRepository $currentUserRepository,
         protected readonly ResultFetcher $resultFetcher,
         protected readonly TokenRepository $tokenRepository,
     ) {
         parent::__construct($eventDispatcher, $auditLog, $loader, $urlHelper, $modelApiHelper, $db);
+
+        $this->currentUser = $currentUserRepository->getCurrentUser();
     }
 
     public function createModel(): DataReaderInterface
     {
         $model = parent::createModel();
 
-        $model->getMetaModel()->addTransformer(new QuestionnaireTaskInfoTransformer($this->resultFetcher, $this->tokenRepository, $this->currentBaseUrl));
+        $model->getMetaModel()->addTransformer(new QuestionnaireTaskInfoTransformer($this->resultFetcher, $this->tokenRepository, $this->currentBaseUrl, $this->currentUser));
 
         return $model;
     }
