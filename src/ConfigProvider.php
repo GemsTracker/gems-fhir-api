@@ -40,7 +40,6 @@ class ConfigProvider extends RestModelConfigProviderAbstract
             'routes' => $this->routeGroup(
                 'api',
                 [
-                'path' => $this->pathPrefix,
             ],
                 $this->getRoutes()
             ),
