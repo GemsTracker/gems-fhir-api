@@ -48,6 +48,10 @@ class CarePlanActityTransformer extends ModelTransformerAbstract
         return $data;
     }
 
+    /**
+     * @param int $respondentTrackId
+     * @return array<mixed>
+     */
     protected function getTrackTokens(int $respondentTrackId): array
     {
         $tokenSelect = new LaminasTokenSelect($this->resultFetcher);
