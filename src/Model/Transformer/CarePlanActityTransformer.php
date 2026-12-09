@@ -17,6 +17,13 @@ class CarePlanActityTransformer extends ModelTransformerAbstract
     {
     }
 
+    /**
+     * @param MetaModelInterface $model
+     * @param array<mixed> $data
+     * @param bool $new
+     * @param bool $isPostData
+     * @return array<mixed>
+     */
     public function transformLoad(MetaModelInterface $model, array $data, $new = false, $isPostData = false): array
     {
         foreach ($data as $key => $row) {
@@ -41,11 +48,6 @@ class CarePlanActityTransformer extends ModelTransformerAbstract
         return $data;
     }
 
-    /**
-     * @param int $respondentTrackId
-     * @return mixed[]
-     * @throws \Zend_Db_Select_Exception
-     */
     protected function getTrackTokens(int $respondentTrackId): array
     {
         $tokenSelect = new LaminasTokenSelect($this->resultFetcher);
