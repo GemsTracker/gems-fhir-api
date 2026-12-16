@@ -5,6 +5,7 @@ namespace Gems\Api\Fhir\Model\Transformer;
 use Gems\Api\Fhir\Endpoints;
 use Gems\Db\ResultFetcher;
 use Gems\Repository\TokenRepository;
+use Gems\User\User;
 use Zalt\Model\MetaModelInterface;
 use Zalt\Model\Transform\ModelTransformerAbstract;
 
@@ -23,7 +24,9 @@ class QuestionnaireTaskInfoTransformer extends ModelTransformerAbstract
     public function __construct(
         protected readonly ResultFetcher $resultFetcher,
         protected readonly TokenRepository $tokenRepository,
-        string|null $currentUri = null)
+        string|null $currentUri = null,
+        protected readonly User|null $currentUser = null,
+    )
     {
         $this->currentUri = $currentUri ?? '/';
     }
@@ -129,10 +132,17 @@ class QuestionnaireTaskInfoTransformer extends ModelTransformerAbstract
                 'value' => $loginUrl . '/ask/to-survey/' . $row['gto_id_token'],
             ];
 
-            $info[] = [
-                'type' => 'overviewUrl',
-                'value' => $loginUrl . '/respondent/overview/' . $row['gr2o_patient_nr'] . '/' . $row['gr2o_id_organization'] . '/' . $row['gto_id_track'] . '/' . $row['gto_round_description'],
-            ];
+            if ($this->currentUser?->hasPrivilege('pr.respondent.overview')) {
+                $info[] = [
+                    'type' => 'overviewUrl',
+                    'value' => $loginUrl . '/respondent/overview/' . $row['gr2o_patient_nr'] . '/' . $row['gr2o_id_organization'] . '/' . $row['gto_id_track'] . '/' . $row['gto_round_description'],
+                ];
+            } else {
+                $info[] = [
+                    'type' => 'overviewUrl',
+                    'value' => null,
+                ];
+            }
 
             if (isset($row['gto_id_track'])) {
                 $info[] = [
