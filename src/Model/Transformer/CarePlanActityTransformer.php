@@ -3,28 +3,26 @@
 namespace Gems\Api\Fhir\Model\Transformer;
 
 use Gems\Api\Fhir\Endpoints;
-use Gems\Tracker\TrackerInterface;
+use Gems\Db\ResultFetcher;
+use Gems\Tracker\Token\LaminasTokenSelect;
 use Zalt\Model\MetaModelInterface;
 use Zalt\Model\Transform\ModelTransformerAbstract;
 
 class CarePlanActityTransformer extends ModelTransformerAbstract
 {
-    /**
-     * @var TrackerInterface
-     */
-    protected TrackerInterface $tracker;
 
-    public function __construct(TrackerInterface $tracker)
+    public function __construct(
+        protected readonly ResultFetcher $resultFetcher,
+    )
     {
-        $this->tracker = $tracker;
     }
 
     /**
      * @param MetaModelInterface $model
-     * @param mixed[] $data
-     * @param $new
-     * @param $isPostData
-     * @return mixed[]
+     * @param array<mixed> $data
+     * @param bool $new
+     * @param bool $isPostData
+     * @return array<mixed>
      */
     public function transformLoad(MetaModelInterface $model, array $data, $new = false, $isPostData = false): array
     {
@@ -52,12 +50,11 @@ class CarePlanActityTransformer extends ModelTransformerAbstract
 
     /**
      * @param int $respondentTrackId
-     * @return mixed[]
-     * @throws \Zend_Db_Select_Exception
+     * @return array<mixed>
      */
     protected function getTrackTokens(int $respondentTrackId): array
     {
-        $tokenSelect = $this->tracker->getTokenSelect(['gto_id_token']);
+        $tokenSelect = new LaminasTokenSelect($this->resultFetcher);
         $tokenSelect->andReceptionCodes([]);
         $tokenSelect->forRespondentTrack($respondentTrackId);
         $tokenSelect->onlySucces();

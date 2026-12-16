@@ -10,13 +10,13 @@ use Gems\Api\Fhir\Model\Transformer\CarePlanContributorTransformer;
 use Gems\Api\Fhir\Model\Transformer\CarePlanInfoTransformer;
 use Gems\Api\Fhir\Model\Transformer\CarePlanPeriodTransformer;
 use Gems\Api\Fhir\Model\Transformer\PatientReferenceTransformer;
+use Gems\Db\ResultFetcher;
 use Gems\Model\GemsJoinModel;
 use Gems\Model\MetaModelLoader;
 use Gems\Model\RespondentTrackFieldDataModel;
 use Gems\Model\Transform\MaskTransformer;
 use Gems\Repository\MailRepository;
 use Gems\Repository\StaffRepository;
-use Gems\Tracker;
 use Gems\User\Mask\MaskRepository;
 use Laminas\Db\Sql\Expression;
 use Zalt\Base\TranslatorInterface;
@@ -28,7 +28,7 @@ class CarePlanModel extends GemsJoinModel
         MetaModelLoader $metaModelLoader,
         SqlRunnerInterface $sqlRunner,
         TranslatorInterface $translate,
-        protected readonly Tracker $tracker,
+        protected readonly ResultFetcher $resultFetcher,
         MaskRepository $maskRepository,
         protected readonly StaffRepository $staffRepository,
         protected readonly RespondentTrackFieldDataModel $respondentTrackFieldDataModel,
@@ -164,6 +164,6 @@ END'
             $this->mailRepository,
         ));
 
-        $this->metaModel->addTransformer(new CarePlanActityTransformer($this->tracker));
+        $this->metaModel->addTransformer(new CarePlanActityTransformer($this->resultFetcher));
     }
 }
