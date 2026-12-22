@@ -38,6 +38,7 @@ class QuestionnaireTaskModel extends GemsJoinModel
         $this->addTable('gems__respondent2track', ['gto_id_respondent_track' => 'gr2t_id_respondent_track']);
         $this->addTable('gems__reception_codes', ['gto_reception_code' => 'grc_id_reception_code']);
         $this->addTable('gems__surveys', ['gto_id_survey' => 'gsu_id_survey']);
+        $this->addTable('gems__rounds', ['gto_id_round' => 'gro_id_round']);
         $this->addTable('gems__tracks', ['gto_id_track' => 'gtr_id_track']);
         $this->addTable('gems__groups', ['gsu_id_primary_group' => 'ggp_id_group']);
         $this->addTable('gems__organizations', ['gto_id_organization' => 'gor_id_organization']);
