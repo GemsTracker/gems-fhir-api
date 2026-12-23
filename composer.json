@@ -12,15 +12,23 @@
       "GemsFhirApiTest\\": "tests/"
     }
   },
+  "config": {
+    "policy": {
+      "advisories": {
+        "ignore-id": {
+          "GHSA-84qc-g7hh-cwgg": "openspout/openspout (via gemstracker/gemstracker): ..."
+        }
+      }
+    }
+  },
   "require": {
     "php": ">=8.1",
-    "gemstracker/gems-api": "^1.0.6"
+    "gemstracker/gems-api": "^1.0.16"
   },
   "require-dev": {
-    "gemstracker/gemstracker": "^2.0.26|2.x-dev",
+    "gemstracker/gemstracker": "^2.0.80",
     "phpunit/phpunit": "^10",
-    "phpstan/phpstan": "^2.1",
-    "vimeo/psalm": "^5.0|^6.1@dev"
+    "phpstan/phpstan": "^2.4.1"
   },
   "minimum-stability": "stable",
   "prefer-stable": true,
