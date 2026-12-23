@@ -5,6 +5,7 @@ namespace Gems\Api\Fhir\Model\Transformer;
 use Gems\Api\Fhir\Endpoints;
 use Gems\Db\ResultFetcher;
 use Gems\Repository\TokenRepository;
+use Gems\Tracker\RoundIconRepository;
 use Zalt\Model\MetaModelInterface;
 use Zalt\Model\Transform\ModelTransformerAbstract;
 
@@ -23,6 +24,7 @@ class QuestionnaireTaskInfoTransformer extends ModelTransformerAbstract
     public function __construct(
         protected readonly ResultFetcher $resultFetcher,
         protected readonly TokenRepository $tokenRepository,
+        protected readonly RoundIconRepository $roundIconRepository,
         string|null $currentUri = null)
     {
         $this->currentUri = $currentUri ?? '/';
@@ -170,13 +172,29 @@ class QuestionnaireTaskInfoTransformer extends ModelTransformerAbstract
                 ];
             }
 
+            if (isset($row['gsu_code'])) {
+                $info[] = [
+                    'type' => 'surveyCode',
+                    'value' => $row['gsu_code'],
+                ];
+            }
+            if (isset($row['gro_icon_file'])) {
+                $url = $this->roundIconRepository->getIconUrl($row['gro_icon_file']);
+                if ($url) {
+                    $info[] = [
+                        'type' => 'roundIcon',
+                        'value' => $this->roundIconRepository->getIconUrl($row['gro_icon_file']),
+                    ];
+                }
+            }
+
             if ($row['gto_reception_code'] === 'paper') {
                 $info[] = [
                     'type' => 'storage',
                     'value' => 'paper',
                 ];
             }
-
+            
             $data[$key]['info'] = $info;
         }
 
